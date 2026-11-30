@@ -84,7 +84,7 @@ test('map distribution counts located results and focuses them without losing se
 test('mobile returns to the current catalog search after inspecting a located lab', async ({ page }) => {
   await page.setViewportSize({width:390,height:844});
   await page.goto('#/?view=2d');
-  await page.getByRole('button',{name:'검색 · 자원 목록',exact:true}).click();
+  await expect(page.getByRole('button',{name:'지도로 돌아가기',exact:true})).toHaveAttribute('aria-expanded','true');
   await page.getByRole('searchbox',{name:'자원명·연구 분야 검색'}).fill('시계열');
   await expect(page.locator('.resource-card')).toHaveCount(5);
   await page.locator('.resource-card').filter({hasText:'데이터과학 및 비즈니스 애널리틱스 연구실'}).click();

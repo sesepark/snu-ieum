@@ -16,8 +16,8 @@ export default function Detail({ resource, snapshot, verificationRequired, place
     <h2 tabIndex={-1} ref={title}>{resource.name}</h2><p className="eyebrow">{department?.name}</p><p className={`hero-place ${place ? 'located' : ''}`}>{place ? `위치 ${place}` : '위치 확인 중 · 공식 페이지에서 확인해 주세요'}</p><div className="hero-meta"><span>공식 출처 {resource.sourceIds.length}</span><span>직접 연결 {relations.length}</span><span>확인 {resource.lastVerifiedAt.slice(0, 10)}</span></div></header>
     <p className="resource-summary">{resource.summary.length > 200 ? `${resource.summary.slice(0, 200)}…` : resource.summary}</p>
     {resource.summary.length > 200 && <details><summary>공식 설명 전체 보기</summary><p className="resource-summary">{resource.summary}</p></details>}
-    {position}
     {actions}
+    {position}
     <div className="keywords">{resource.keywords.filter(word => word.length <= 30).slice(0, 8).map(word => <span key={word}>{word}</span>)}</div>
     {verificationRequired && <p className="verification-note">이용 조건과 최신 정보는 공식 페이지에서 확인해 주세요.</p>}
     <section><h3>공식 출처 <span>{resource.sourceIds.length}</span></h3><SourceLinks snapshot={snapshot} ids={resource.sourceIds} /><p className="fine">마지막 확인 {resource.lastVerifiedAt.slice(0, 10)}</p></section>

@@ -30,7 +30,7 @@ test('mobile defaults to 2D with an accessible list and bottom detail sheet', as
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('');
   await expect(page.getByRole('button', { name: '2D', exact: true })).toHaveAttribute('aria-pressed', 'true');
-  await page.getByRole('button', { name: '검색 · 자원 목록', exact: true }).click();
+  await expect(page.getByRole('button', { name: '지도로 돌아가기', exact: true })).toHaveAttribute('aria-expanded', 'true');
   await page.getByLabel('자원명·연구 분야 검색').fill('데이터과학');
   await expect(page.locator('.resource-card')).toHaveCount(2);
   await page.locator('.resource-card').first().focus();

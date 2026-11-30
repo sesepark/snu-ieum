@@ -119,7 +119,7 @@ export default function NetworkView(p: Props) {
         const v = (node ? c.clone().add(new Vector3(0, 0, 14)) : c.clone().add(new Vector3(0, 0, 70 + Math.sqrt(Number(el.dataset.count)) * 9))).project(camera);
         if (v.z > 1) { el.style.display = 'none'; continue; }
         const x = (v.x + 1) / 2 * q.width, y = (1 - v.y) / 2 * q.height, w = node ? 110 : Math.max(76, (el.querySelector('strong')?.textContent?.length ?? 6) * 12 + 14), h = node ? 20 : 32;
-        if (placed.some(([px, py, pw, ph]) => Math.abs(px - x) * 2 < pw + w && Math.abs(py - y) * 2 < ph + h)) { el.style.display = 'none'; continue; }
+        if (placed.some(([px, py, pw, ph]) => Math.abs(px - x) * 2 < (pw + w) * .78 && Math.abs(py - y) * 2 < (ph + h) * .8)) { el.style.display = 'none'; continue; }
         placed.push([x, y, w, h]);
         el.style.display = 'flex'; el.style.transform = `translate(${x}px,${y}px) translate(-50%,-50%)`;
       }
